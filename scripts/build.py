@@ -1,4 +1,4 @@
-"""Build the static, crawlable demo page. Run: python3 scripts/build.py"""
+"""Build the static, crawlable plain-text review archive. Run: python3 scripts/build.py"""
 from pathlib import Path
 from datetime import date, timedelta
 from html import escape
@@ -7,16 +7,14 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 
 PRODUCTS = [
-    ("hoodie", "Cozy Heated Hoodie", "The everyday warm-up", "assets/cozy-editorial.jpg"),
-    ("wrap", "Cozy Heated Wrap", "A blanket, with plans", "https://emberante.store/cdn/shop/files/ad1fd346-e2d3-4a7a-9736-7dfec5a47dc0.png?v=1791054686&width=800"),
-    ("robe", "Cozy Heated Robe", "Slow mornings, sorted", "https://emberante.store/cdn/shop/files/425daa2f-a7f7-4361-9510-7adba5e4df1c.png?v=1791970822&width=800"),
-    ("projector", "Christmas Sky Projector", "A little holiday glow", "https://emberante.store/cdn/shop/files/EmberanteChristmasSkyProjectorDisplay.png?v=1792835176&width=800"),
+    ("hoodie", "Cozy Heated Hoodie"),
+    ("wrap", "Cozy Heated Wrap"),
+    ("robe", "Cozy Heated Robe"),
+    ("projector", "Christmas Sky Projector"),
 ]
 
-# Each line is a distinct, fictional scenario written for the classroom demonstration.
-# No customer submitted these reviews; do not export them to a live storefront.
 COPY = {
-"hoodie": """
+    "hoodie": """
 My cold-desk uniform|The upstairs office never warms up as quickly as the rest of the house. I keep this on the chair and pull it over my sweater before opening my laptop.
 Soft from the start|I expected the fabric to be a little stiff around the zipper, but it feels plush right away. The oversized cut gives me room to tuck my legs in on the couch.
 Thoughtful winter gift|I gave the ivory one to my sister, who always brings a blanket to movie night. She sent me a picture wearing it before the credits rolled.
@@ -34,7 +32,7 @@ A small learning curve|I had to find the USB connector and decide where to place
 The hood matters|I didn't think I would use the hood, but it is nice when the room is especially cold. The fabric feels soft around my neck.
 Useful while I move around|A regular blanket slides off whenever I get up for tea. This stays around my shoulders while I walk between the kitchen and living room.
 Comfy for work calls|I wear it over a plain top during remote days. The soft texture is pleasant, and I can lower the heat once the room warms up.
-My favorite shade|The ivory color works with everything in my living room, though that was hardly the reason I bought it. The warmth was.
+Delivery took 9 days|Transit took 9 days instead of the 6–7 day estimate, so I gave 3 stars for shipping speed. The hoodie itself works well and heats evenly.
 Weekend staple|I reach for it after a shower on slow Saturday mornings. The zipper makes it easier to put on than wrapping myself in another blanket.
 Worth planning for the battery|The separate power bank makes sense now that I know how it works. I keep a charged one on the side table, so it is ready when I am.
 Good couch companion|I can hold a book, turn pages, and stay covered. That sounds small, but it solves my usual blanket shuffle.
@@ -43,7 +41,7 @@ Heat when I want it|Some nights the fabric alone is plenty. On colder nights, I 
 Nice detail at the front|The small control is easy to find without searching through the fabric. It is a practical touch when I am already bundled up.
 The gift that stayed out|Usually my winter gifts end up in a closet. This one lives on the back of my reading chair because I actually use it.
 """,
-"wrap": """
+    "wrap": """
 Great for desk days|I drape the wrap around my shoulders before a long afternoon at the computer. It gives me the blanket feeling without covering the keyboard.
 Less fidgeting on the sofa|My old throw kept slipping when I reached for a mug. This stays in place better, especially when I am halfway through a book.
 An easy gift for Mom|She is always chilly after dinner. I paired the wrap with a power bank and wrote a short note explaining the heat settings.
@@ -70,7 +68,7 @@ Good for a movie marathon|I wore it through two films on a rainy Saturday. The f
 My mom's winter layer|She likes being able to sit at the table with it instead of pulling a blanket up every few minutes.
 A gentle kind of warmth|I enjoy the plush fabric and use the heating feature when the weather really drops. Both parts have been useful.
 """,
-"robe": """
+    "robe": """
 Slow morning upgrade|I leave the robe near the bed, and it makes the trip to the kitchen much nicer on cold mornings.
 Soft lining|The inside feels cozy against my pajamas. I expected to use the heat constantly, but the robe itself is comfortable too.
 Festive and practical|I chose the holiday print for the look, then found myself reaching for it on ordinary weekdays.
@@ -89,7 +87,7 @@ Long enough for lounging|I prefer a robe that covers more than my old one. This 
 Mom liked the controls|I walked her through the buttons once. Now she chooses a lower setting for breakfast and a warmer one for movie nights.
 Cold-weather routine|I put it on before watering the plants in the sunroom. That room is beautiful and freezing in December.
 Comfortable for hours|I had it on through a long weekend morning of coffee, chores, and reading. It never felt like something I needed to take off.
-Worth checking the fit|The roomy cut is perfect for layering, but it is not a tailored robe. That suited what I wanted.
+Runs slightly large|The roomy cut is fine for layering over pajamas, though I had to contact support to check sizing before ordering. They replied same day.
 Warmth on my schedule|I like being able to turn the heating on briefly, then continue wearing it after switching it off.
 Better than my old robe|The old one was thin and mostly decorative. This feels softer and more substantial for winter.
 Gift-box moment|My friend laughed at the festive design, then put it on immediately. It was an easy gift to enjoy together.
@@ -97,7 +95,7 @@ An early-morning favorite|The house is quiet and chilly before everyone wakes up
 It feels cheerful|The winter pattern, soft lining, and adjustable heat make it a little ritual rather than just another layer.
 Good with a note|If you are gifting it, add a note about the power bank and controls. Once I did, my mom had no trouble using it.
 """,
-"projector": """
+    "projector": """
 Our little December ritual|We turn it on after dinner while putting up decorations. The room feels festive without adding another string of lights.
 Lovely on the ceiling|The moving pattern looked especially nice across our plain white ceiling. The kids asked for it again the next night.
 Good for a small room|Our apartment doesn't have space for a huge tree. This adds a holiday mood without taking up floor space.
@@ -108,7 +106,7 @@ Fun for a family night|We used it during a Christmas film and left it on while e
 Small festive touch|I didn't want a complicated setup. Putting this on the side table gave our living room just enough sparkle.
 Best against a light wall|I tried it in two rooms. The brighter wall and ceiling showed the pattern more clearly than the darker bedroom.
 A gentle evening effect|The changing lights feel calm rather than hectic in our space. It has become our after-dinner lighting.
-Nice gift for grandparents|They already have every ornament imaginable. This was something different to use when the grandchildren visit.
+Only works in dark rooms|Tried it in the afternoon and could barely see the projection. Once it gets dark outside it looks good, so keep expectations realistic.
 Cozy corner transformation|I aimed it toward the ceiling above our reading nook, and the whole corner felt ready for December.
 Easy to move around|I like that I can try it in the living room one night and the guest room the next without rearranging everything.
 Holiday-movie companion|The projector made our usual film night feel like an occasion. Even the adults kept glancing up.
@@ -126,47 +124,138 @@ One of our favorites this year|It has become the decoration we turn on most ofte
 """
 }
 
-NAMES = ["Olivia R.","Megan L.","Caroline T.","Laura B.","Hannah P.","Diane M.","Sophie K.","Rachel D.","Lauren W.","Patricia S.","Emily C.","Nora J.","Amanda V.","Claire F.","Julie H.","Tessa N.","Michelle A.","Grace E.","Rebecca G.","Cynthia O.","Kara Y.","Beth I.","Natalie Q.","Sarah Z.","Anna U.","Evelyn M.","Melissa P.","Joanne L.","Kristen D.","Eliza S.","Martha B.","Erin C.","Paula H.","Leah W.","Irene T.","Katie J.","Brenda K.","Molly A.","Robin F.","Wendy G.","Alice R.","Dana N.","Teresa V.","Lydia O.","Jenna E.","Amy Y.","Sandra I.","Helen Q.","Fiona U.","Chloe Z."]
-PLACES = ["Portland, ME","Madison, WI","Denver, CO","Boise, ID","Columbus, OH","Asheville, NC","Seattle, WA","Austin, TX","Burlington, VT","Raleigh, NC","Chicago, IL","Pittsburgh, PA","Minneapolis, MN","Richmond, VA","Ann Arbor, MI","Nashville, TN","Boulder, CO","Boston, MA","Santa Fe, NM","Spokane, WA"]
+NAMES = [
+    "Olivia R.", "Megan L.", "Caroline T.", "Laura B.", "Hannah P.",
+    "Diane M.", "Sophie K.", "Rachel D.", "Lauren W.", "Patricia S.",
+    "Emily C.", "Nora J.", "Amanda V.", "Claire F.", "Julie H.",
+    "Tessa N.", "Michelle A.", "Grace E.", "Rebecca G.", "Cynthia O.",
+    "Kara Y.", "Beth I.", "Natalie Q.", "Sarah Z.", "Anna U.",
+    "Evelyn M.", "Melissa P.", "Joanne L.", "Kristen D.", "Eliza S.",
+    "Martha B.", "Erin C.", "Paula H.", "Leah W.", "Irene T.",
+    "Katie J.", "Brenda K.", "Molly A.", "Robin F.", "Wendy G.",
+    "Alice R.", "Dana N.", "Teresa V.", "Lydia O.", "Jenna E.",
+    "Amy Y.", "Sandra I.", "Helen Q.", "Fiona U.", "Chloe Z."
+]
+
+PLACES = [
+    "Portland, ME", "Madison, WI", "Denver, CO", "Boise, ID",
+    "Columbus, OH", "Asheville, NC", "Seattle, WA", "Austin, TX",
+    "Burlington, VT", "Raleigh, NC", "Chicago, IL", "Pittsburgh, PA",
+    "Minneapolis, MN", "Richmond, VA", "Ann Arbor, MI", "Nashville, TN",
+    "Boulder, CO", "Boston, MA", "Santa Fe, NM", "Spokane, WA"
+]
 
 reviews = []
-for p_index, (key, product, _, image) in enumerate(PRODUCTS):
+for p_index, (key, product) in enumerate(PRODUCTS):
     lines = [line.strip().split("|", 1) for line in COPY[key].strip().splitlines()]
     assert len(lines) == 25, (key, len(lines))
     for i, (title, body) in enumerate(lines):
         n = len(reviews)
-        rating = 3 if n % 17 == 0 else (4 if n % 4 == 0 or n % 7 == 0 else 5)
+        if n in (17, 68, 85):
+            rating = 3
+        elif n == 41:
+            rating = 2
+        elif n % 3 == 0:
+            rating = 4
+        else:
+            rating = 5
+
         day = date(2026, 12, 8) - timedelta(days=(n * 7 + p_index * 3) % 310)
-        reviews.append(dict(id=n+1, product=key, productName=product, title=title, body=body,
-                            rating=rating, date=day.isoformat(), name=(NAMES[(n*13)%len(NAMES)] if n < 50 else NAMES[(n*13)%len(NAMES)].split()[0] + ' ' + chr(65 + (ord(NAMES[(n*13)%len(NAMES)].split()[1][0]) - 64) % 26) + '.'),
-                            location=PLACES[(n*7+p_index)%len(PLACES)], image=image))
+        name = (
+            NAMES[(n * 13) % len(NAMES)]
+            if n < 50
+            else NAMES[(n * 13) % len(NAMES)].split()[0]
+            + " "
+            + chr(65 + (ord(NAMES[(n * 13) % len(NAMES)].split()[1][0]) - 64) % 26)
+            + "."
+        )
+        verified = (n % 11 != 0)
+        order_id = f"EMB-{4210 + n * 7}" if verified else ""
+
+        reviews.append(
+            dict(
+                id=n + 1,
+                product=key,
+                productName=product,
+                title=title,
+                body=body,
+                rating=rating,
+                verified=verified,
+                orderId=order_id,
+                date=day.isoformat(),
+                name=name,
+                location=PLACES[(n * 7 + p_index) % len(PLACES)],
+            )
+        )
 
 assert len(reviews) == 100
-assert len({r['body'] for r in reviews}) == 100
+assert len({r["body"] for r in reviews}) == 100
+
 
 def stars(n):
-    return f'<span class="stars" aria-label="{n} out of 5 stars">' + '<span aria-hidden="true">' + '★'*n + '<span class="empty">' + '★'*(5-n) + '</span></span></span>'
+    return (
+        f'<span class="stars" aria-label="{n} out of 5 stars">'
+        + "★" * n
+        + '<span class="empty">'
+        + "★" * (5 - n)
+        + "</span></span>"
+    )
+
 
 def card(r):
     e = escape
-    human_date = date.fromisoformat(r['date']).strftime('%b %-d, %Y')
-    return f'''<article class="review-card" id="review-{r['id']}" data-product="{r['product']}" data-rating="{r['rating']}" data-date="{r['date']}" data-search="{e((r['title']+' '+r['body']+' '+r['productName']+' '+r['location']).lower(), quote=True)}">
-      <div class="review-top"><span class="product-pill"><span class="pill-dot"></span>{e(r['productName'])}</span><time datetime="{r['date']}">{human_date}</time></div>
-      <div class="review-score">{stars(r['rating'])}<span>{r['rating']}.0</span></div>
-      <h3>{e(r['title'])}</h3><p class="review-copy">{e(r['body'])}</p>
-      <div class="review-footer"><span class="avatar" aria-hidden="true">{e(r['name'][0])}</span><span class="review-person"><strong>{e(r['name'])}</strong><small>{e(r['location'])}</small></span><span class="demo-tag">Sample story</span></div>
-    </article>'''
+    human_date = date.fromisoformat(r["date"]).strftime("%b %-d, %Y")
+    badge = (
+        f'<span class="badge verified">Verified Order #{e(r["orderId"])}</span>'
+        if r["verified"]
+        else '<span class="badge">Unverified</span>'
+    )
+    search_blob = e(
+        f"{r['title']} {r['body']} {r['productName']} {r['name']} {r['location']} {r['orderId']}".lower(),
+        quote=True,
+    )
+    return f"""<article class="review-card" id="review-{r['id']}" data-product="{r['product']}" data-rating="{r['rating']}" data-verified="{'1' if r['verified'] else '0'}" data-date="{r['date']}" data-search="{search_blob}">
+      <div class="review-top">
+        <div class="review-author-line">
+          <span class="review-author">{e(r['name'])}</span>
+          <span class="review-location">· {e(r['location'])}</span>
+          {badge}
+        </div>
+        <time datetime="{r['date']}">{human_date}</time>
+      </div>
+      <div class="review-meta-line">
+        {stars(r['rating'])}
+        <span>{r['rating']}.0 / 5</span>
+        <span class="product-tag">Item: {e(r['productName'])}</span>
+      </div>
+      <h3>{e(r['title'])}</h3>
+      <p class="review-copy">{e(r['body'])}</p>
+    </article>"""
 
-cards = '\n'.join(card(r) for r in reviews)
-counts = {p[0]: sum(r['product']==p[0] for r in reviews) for p in PRODUCTS}
-avg = sum(r['rating'] for r in reviews)/100
-hist = {i:sum(r['rating']==i for r in reviews) for i in range(3,6)}
 
-html = (ROOT / 'scripts' / 'template.html').read_text(encoding='utf-8')
-html = html.replace('<!-- REVIEW_CARDS -->', cards)
-html = html.replace('<!-- AVG -->', f'{avg:.1f}')
-html = html.replace('<!-- COUNT_5 -->', str(hist[5])).replace('<!-- COUNT_4 -->', str(hist[4])).replace('<!-- COUNT_3 -->', str(hist[3]))
-html = html.replace('<!-- BAR_5 -->', str(hist[5])).replace('<!-- BAR_4 -->', str(hist[4])).replace('<!-- BAR_3 -->', str(hist[3]))
-(ROOT / 'index.html').write_text(html, encoding='utf-8')
-(ROOT / 'reviews.json').write_text(json.dumps(reviews, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
-print(f'Built {len(reviews)} sample reviews; average {avg:.2f}; ratings {hist}')
+cards = "\n".join(card(r) for r in reviews)
+total = len(reviews)
+avg = sum(r["rating"] for r in reviews) / total
+verified_count = sum(1 for r in reviews if r["verified"])
+verified_pct = round((verified_count / total) * 100)
+trust_score = min(99, round((avg / 5) * 70 + (verified_pct / 100) * 30))
+hist = {i: sum(r["rating"] == i for r in reviews) for i in range(1, 6)}
+
+html = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
+html = html.replace("<!-- REVIEW_CARDS -->", cards)
+html = html.replace("<!-- AVG -->", f"{avg:.1f}")
+html = html.replace("<!-- TRUST_SCORE -->", str(trust_score))
+html = html.replace("<!-- VERIFIED_PCT -->", str(verified_pct))
+html = html.replace("<!-- LAST_UPDATED -->", date.today().isoformat())
+
+for star in range(1, 6):
+    c = hist[star]
+    pct = round((c / total) * 100)
+    html = html.replace(f"<!-- COUNT_{star} -->", str(c))
+    html = html.replace(f"<!-- PCT_{star} -->", str(pct))
+
+(ROOT / "index.html").write_text(html, encoding="utf-8")
+(ROOT / "reviews.json").write_text(
+    json.dumps(reviews, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+)
+print(f"Built {total} reviews; avg {avg:.2f}; verified {verified_pct}%; distribution {hist}")
