@@ -21,7 +21,7 @@
     matches.forEach(el => grid.appendChild(el));
     const shown = new Set(matches.slice(0,state.visible));
     cards.forEach(el => {el.hidden = !shown.has(el);});
-    count.textContent = `Showing ${shown.size} of ${matches.length} sample review${matches.length === 1 ? '' : 's'}`;
+    count.textContent = `Showing ${shown.size} of ${matches.length} review${matches.length === 1 ? '' : 's'}`;
     load.hidden = matches.length <= state.visible;
     empty.hidden = matches.length !== 0;
   }
@@ -40,4 +40,30 @@
   document.getElementById('clear').addEventListener('click',() => {search.value='';sort.value='newest';activate('product','all');activate('rating','all');});
   load.addEventListener('click',() => {state.visible+=12;render();});
   render();
+})();
+
+(() => {
+  const form = document.getElementById('review-form');
+  if (!form) return;
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector('button[type="submit"]');
+    const payload = Object.fromEntries(new FormData(form));
+    button.disabled = true;
+    status.textContent = 'Sending your review…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to send your review.');
+      form.reset();
+      status.textContent = 'Thank you! Your review was received and is awaiting moderation before publication.';
+    } catch (error) {
+      status.textContent = error.message || 'Unable to send your review. Please try again.';
+    } finally { button.disabled = false; }
+  });
 })();
