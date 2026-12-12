@@ -198,8 +198,9 @@
     </section>
 
     <section aria-label="Latest independent customer reviews for emberante.store">
-      <div id="review-grid" class="review-list">
-        [
+      <div id="review-grid" class="review-list"></div>
+      <script id="reviews-data" type="application/json">
+[
   {
     "id": 1,
     "product": "projector",
@@ -6467,7 +6468,7 @@
     "location": ""
   }
 ]
-      </div>
+      </script>
 
       <p id="no-results" class="empty-state" hidden>No matching independent reviews found for your current filter.</p>
       <button type="button" id="load-more" class="load-more-btn" hidden>Show more reviews</button>
@@ -6477,5 +6478,242 @@
       <p><strong>Editorial &amp; Independence Statement:</strong> emberante.review is an independent public customer feedback archive showing the latest verified and user-submitted reviews for <strong>emberante.store</strong> products, including the Cozy Heated Hoodie, Cozy Heated Wrap, Cozy Heated Robe, and Christmas Sky Projector. This log operates independently and is not affiliated with, sponsored by, or moderated by Emberante.</p>
     </footer>
   </main>
+
+  <script>
+  (function () {
+    function initFallback() {
+      var grid = document.getElementById('review-grid');
+      var dataEl = document.getElementById('reviews-data');
+      if (!grid || !dataEl) return;
+      // If assets/app.js already populated the grid, do nothing
+      if (grid.children.length > 0) return;
+
+      var allReviews = [];
+      try {
+        allReviews = JSON.parse(dataEl.textContent);
+      } catch (e) {
+        console.error('Failed to parse reviews JSON:', e);
+        return;
+      }
+
+      // Expose globally in case external scripts look for it
+      window.REVIEWS_DATA = allReviews;
+
+      var state = {
+        quickFilter: 'all',
+        product: 'all',
+        search: '',
+        sort: 'newest',
+        visibleCount: 25
+      };
+
+      var searchInput = document.getElementById('search');
+      var productSelect = document.getElementById('product-filter');
+      var sortSelect = document.getElementById('sort');
+      var resultCount = document.getElementById('result-count');
+      var noResults = document.getElementById('no-results');
+      var loadMoreBtn = document.getElementById('load-more');
+      var clearBtn = document.getElementById('clear-filters');
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var form = document.getElementById('review-form');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderStars(rating) {
+        var r = Math.max(1, Math.min(5, Number(rating) || 5));
+        return '★'.repeat(r) + '☆'.repeat(5 - r);
+      }
+
+      function getFilteredReviews() {
+        var q = state.search.trim().toLowerCase();
+        var filtered = allReviews.filter(function (rev) {
+          if (state.quickFilter === 'verified' && !rev.verified) return false;
+          if (state.quickFilter === 'low' && Number(rev.rating) > 3) return false;
+          if (state.quickFilter === '5' && Number(rev.rating) !== 5) return false;
+          if (state.product !== 'all' && rev.product !== state.product) return false;
+          if (q) {
+            var hay = [
+              rev.title,
+              rev.body,
+              rev.name,
+              rev.location,
+              rev.orderId,
+              rev.productName
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (state.sort === 'oldest') return (a.date || '').localeCompare(b.date || '');
+          if (state.sort === 'highest') return (b.rating - a.rating) || (b.date || '').localeCompare(a.date || '');
+          if (state.sort === 'lowest') return (a.rating - b.rating) || (b.date || '').localeCompare(a.date || '');
+          return (b.date || '').localeCompare(a.date || '');
+        });
+
+        return filtered;
+      }
+
+      function render() {
+        var filtered = getFilteredReviews();
+        var slice = filtered.slice(0, state.visibleCount);
+
+        if (resultCount) {
+          resultCount.textContent = 'Showing ' + slice.length + ' of ' + filtered.length + ' logged reviews';
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          if (noResults) noResults.hidden = false;
+          if (loadMoreBtn) loadMoreBtn.hidden = true;
+          return;
+        }
+
+        if (noResults) noResults.hidden = true;
+
+        grid.innerHTML = slice.map(function (rev) {
+          var badge = rev.verified
+            ? '<span class="badge verified">Verified Order' + (rev.orderId ? ' · ' + escapeHtml(rev.orderId) : '') + '</span>'
+            : '<span class="badge unverified">Unverified</span>';
+          var metaParts = [escapeHtml(rev.name || 'Anonymous')];
+          if (rev.location) metaParts.push(escapeHtml(rev.location));
+          if (rev.date) metaParts.push(escapeHtml(rev.date));
+
+          return (
+            '<article class="review-card review-item">' +
+              '<div class="review-header">' +
+                '<div class="review-rating" aria-label="' + rev.rating + ' out of 5 stars">' + renderStars(rev.rating) + '</div>' +
+                '<span class="review-product">' + escapeHtml(rev.productName || rev.product) + '</span>' +
+                badge +
+              '</div>' +
+              '<h3 class="review-title">' + escapeHtml(rev.title) + '</h3>' +
+              '<p class="review-body">' + escapeHtml(rev.body) + '</p>' +
+              '<div class="review-meta">' + metaParts.join(' · ') + '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        if (loadMoreBtn) {
+          loadMoreBtn.hidden = slice.length >= filtered.length;
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          state.quickFilter = btn.getAttribute('data-quick-filter') || 'all';
+          state.visibleCount = 25;
+          render();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          state.search = searchInput.value;
+          state.visibleCount = 25;
+          render();
+        });
+      }
+
+      if (productSelect) {
+        productSelect.addEventListener('change', function () {
+          state.product = productSelect.value;
+          state.visibleCount = 25;
+          render();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function () {
+          state.sort = sortSelect.value;
+          render();
+        });
+      }
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          state.visibleCount += 25;
+          render();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          state.quickFilter = 'all';
+          state.product = 'all';
+          state.search = '';
+          state.sort = 'newest';
+          state.visibleCount = 25;
+          if (searchInput) searchInput.value = '';
+          if (productSelect) productSelect.value = 'all';
+          if (sortSelect) sortSelect.value = 'newest';
+          filterBtns.forEach(function (b) {
+            var isAll = b.getAttribute('data-quick-filter') === 'all';
+            b.classList.toggle('active', isAll);
+            b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+          });
+          render();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var rating = Number(document.getElementById('rev-rating').value) || 5;
+          var orderId = (document.getElementById('rev-order').value || '').trim();
+          var name = (document.getElementById('rev-name').value || '').trim();
+          var location = (document.getElementById('rev-location').value || '').trim();
+          var productSel = document.getElementById('rev-product');
+          var product = productSel.value;
+          var productName = productSel.options[productSel.selectedIndex].text;
+          var title = (document.getElementById('rev-title').value || '').trim();
+          var body = (document.getElementById('rev-body').value || '').trim();
+          var today = new Date().toISOString().slice(0, 10);
+
+          allReviews.unshift({
+            id: allReviews.length + 1,
+            product: product,
+            productName: productName,
+            title: title,
+            body: body,
+            rating: rating,
+            verified: /^EMB-\d{4,}$/i.test(orderId),
+            orderId: orderId.toUpperCase(),
+            date: today,
+            name: name,
+            location: location
+          });
+
+          form.reset();
+          state.visibleCount = Math.max(state.visibleCount, 25);
+          render();
+        });
+      }
+
+      render();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(initFallback, 50);
+      });
+    } else {
+      setTimeout(initFallback, 50);
+    }
+  })();
+  </script>
+
 </body>
 </html>
