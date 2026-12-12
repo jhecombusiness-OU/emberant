@@ -9,18 +9,19 @@
   const emptyEl = document.getElementById('no-results');
   const form = document.getElementById('review-form');
 
+  if (!listEl) return;
+
   const PRODUCT_NAMES = {
     hoodie: 'Cozy Heated Hoodie',
     wrap: 'Cozy Heated Wrap',
     robe: 'Cozy Heated Robe',
     projector: 'Christmas Sky Projector',
-    other: 'General / Other Order'
+    other: 'Other / General Store Order'
   };
 
   const state = {
     quickFilter: 'all',
-    product: 'all',
-    visible: 20
+    product: 'all'
   };
 
   const normalize = (s) => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
@@ -112,12 +113,15 @@
 
     let sum = 0;
     let verifiedCount = 0;
-    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    const starCounts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    const productCounts = {};
 
     cards.forEach((el) => {
       const r = Number(el.dataset.rating) || 5;
+      const prod = el.dataset.product || 'other';
       sum += r;
-      counts[r] = (counts[r] || 0) + 1;
+      starCounts[r] = (starCounts[r] || 0) + 1;
+      productCounts[prod] = (productCounts[prod] || 0) + 1;
       if (el.dataset.verified === '1') verifiedCount++;
     });
 
@@ -125,24 +129,44 @@
     const verifiedPct = Math.round((verifiedCount / total) * 100);
     const trustScore = Math.min(99, Math.round((Number(avg) / 5) * 70 + (verifiedPct / 100) * 30));
 
-    document.getElementById('avg-score').textContent = avg;
-    document.getElementById('total-reviews-label').textContent = `Based on ${total} logged entries`;
-    document.getElementById('verified-rate').textContent = `${verifiedPct}%`;
-    document.getElementById('trust-score-text').textContent = `${trustScore} / 100`;
-    document.getElementById('trust-score-bar').style.width = `${trustScore}%`;
+    const avgEl = document.getElementById('avg-score');
+    const totalLabelEl = document.getElementById('total-reviews-label');
+    const verifiedEl = document.getElementById('verified-rate');
+    const trustTextEl = document.getElementById('trust-score-text');
+    const trustBarEl = document.getElementById('trust-score-bar');
+
+    if (avgEl) avgEl.textContent = avg;
+    if (totalLabelEl) totalLabelEl.textContent = `Based on ${total} logged ${total === 1 ? 'entry' : 'entries'}`;
+    if (verifiedEl) verifiedEl.textContent = `${verifiedPct}%`;
+    if (trustTextEl) trustTextEl.textContent = `${trustScore} / 100`;
+    if (trustBarEl) trustBarEl.style.width = `${trustScore}%`;
 
     [5, 4, 3, 2, 1].forEach((star) => {
-      const pct = Math.round((counts[star] / total) * 100);
+      const pct = Math.round((starCounts[star] / total) * 100);
       const bar = document.getElementById(`bar-${star}`);
       const countLabel = document.getElementById(`count-${star}`);
       if (bar) bar.style.width = `${pct}%`;
-      if (countLabel) countLabel.textContent = `${pct}% (${counts[star]})`;
+      if (countLabel) countLabel.textContent = `${pct}% (${starCounts[star]})`;
     });
+
+    // Uuendab toodete rippmenüü kogused automaatselt tegeliku arvu järgi
+    if (productSelect) {
+      [...productSelect.options].forEach((opt) => {
+        if (opt.value === 'all') {
+          opt.textContent = `All items (${total})`;
+        } else if (PRODUCT_NAMES[opt.value]) {
+          const count = productCounts[opt.value] || 0;
+          opt.textContent = `${PRODUCT_NAMES[opt.value]} (${count})`;
+        }
+      });
+    }
   }
 
   function render() {
     const cards = getAllCards();
-    const query = normalize(searchEl.value);
+    const totalAll = cards.length;
+    const query = searchEl ? normalize(searchEl.value) : '';
+    const sortMode = sortSelect ? sortSelect.value : 'newest';
 
     const matches = cards.filter((el) => {
       const rating = Number(el.dataset.rating);
@@ -157,73 +181,83 @@
     });
 
     matches.sort((a, b) => {
-      if (sortSelect.value === 'highest') {
-        return Number(b.dataset.rating) - Number(a.dataset.rating) || b.dataset.date.localeCompare(a.dataset.date);
+      const dateA = a.dataset.date || '';
+      const dateB = b.dataset.date || '';
+      if (sortMode === 'highest') {
+        return Number(b.dataset.rating) - Number(a.dataset.rating) || dateB.localeCompare(dateA);
       }
-      if (sortSelect.value === 'lowest') {
-        return Number(a.dataset.rating) - Number(b.dataset.rating) || b.dataset.date.localeCompare(a.dataset.date);
+      if (sortMode === 'lowest') {
+        return Number(a.dataset.rating) - Number(b.dataset.rating) || dateB.localeCompare(dateA);
       }
-      if (sortSelect.value === 'oldest') {
-        return a.dataset.date.localeCompare(b.dataset.date);
+      if (sortMode === 'oldest') {
+        return dateA.localeCompare(dateB);
       }
-      return b.dataset.date.localeCompare(a.dataset.date);
+      return dateB.localeCompare(dateA);
     });
 
+    const matchSet = new Set(matches);
     matches.forEach((el) => listEl.appendChild(el));
 
-    const shown = new Set(matches.slice(0, state.visible));
     cards.forEach((el) => {
-      el.hidden = !shown.has(el);
+      el.hidden = !matchSet.has(el);
     });
 
-    countEl.textContent = `Showing ${shown.size} of ${matches.length} logged review${matches.length === 1 ? '' : 's'}`;
-    loadBtn.hidden = matches.length <= state.visible;
-    emptyEl.hidden = matches.length !== 0;
+    if (countEl) {
+      if (matches.length === totalAll) {
+        countEl.textContent = `Showing all ${totalAll} logged review${totalAll === 1 ? '' : 's'}`;
+      } else {
+        countEl.textContent = `Showing ${matches.length} of ${totalAll} logged review${totalAll === 1 ? '' : 's'}`;
+      }
+    }
+
+    if (loadBtn) loadBtn.hidden = true;
+    if (emptyEl) emptyEl.hidden = matches.length !== 0;
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const rating = Number(document.getElementById('rev-rating').value);
-    const orderId = document.getElementById('rev-order').value.trim();
-    const name = document.getElementById('rev-name').value.trim();
-    const location = document.getElementById('rev-location').value.trim();
-    const product = document.getElementById('rev-product').value;
-    const title = document.getElementById('rev-title').value.trim();
-    const body = document.getElementById('rev-body').value.trim();
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rating = Number(document.getElementById('rev-rating').value);
+      const orderId = document.getElementById('rev-order').value.trim();
+      const name = document.getElementById('rev-name').value.trim();
+      const location = document.getElementById('rev-location').value.trim();
+      const product = document.getElementById('rev-product').value;
+      const title = document.getElementById('rev-title').value.trim();
+      const body = document.getElementById('rev-body').value.trim();
 
-    if (!name || !title || !body) return;
+      if (!name || !title || !body) return;
 
-    const now = new Date();
-    const isoDate = now.toISOString().slice(0, 10);
-    const humanDate = now.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
+      const now = new Date();
+      const isoDate = now.toISOString().slice(0, 10);
+      const humanDate = now.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const entry = {
+        rating,
+        orderId,
+        name,
+        location,
+        product,
+        title,
+        body,
+        date: isoDate,
+        humanDate
+      };
+
+      const current = loadStoredSubmissions();
+      current.unshift(entry);
+      saveStoredSubmissions(current);
+
+      listEl.prepend(buildCardElement(entry));
+      form.reset();
+      document.getElementById('rev-rating').value = '4';
+      updateSummaryStats();
+      render();
     });
-
-    const entry = {
-      rating,
-      orderId,
-      name,
-      location,
-      product,
-      title,
-      body,
-      date: isoDate,
-      humanDate
-    };
-
-    const current = loadStoredSubmissions();
-    current.unshift(entry);
-    saveStoredSubmissions(current);
-
-    listEl.prepend(buildCardElement(entry));
-    form.reset();
-    document.getElementById('rev-rating').value = '4';
-    state.visible = Math.max(state.visible, 20);
-    updateSummaryStats();
-    render();
-  });
+  }
 
   document.querySelectorAll('[data-quick-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -234,43 +268,41 @@
       btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
       state.quickFilter = btn.dataset.quickFilter;
-      state.visible = 20;
       render();
     });
   });
 
-  productSelect.addEventListener('change', () => {
-    state.product = productSelect.value;
-    state.visible = 20;
-    render();
-  });
-
-  searchEl.addEventListener('input', () => {
-    state.visible = 20;
-    render();
-  });
-
-  sortSelect.addEventListener('change', render);
-
-  loadBtn.addEventListener('click', () => {
-    state.visible += 20;
-    render();
-  });
-
-  document.getElementById('clear-filters').addEventListener('click', () => {
-    searchEl.value = '';
-    productSelect.value = 'all';
-    sortSelect.value = 'newest';
-    state.product = 'all';
-    state.quickFilter = 'all';
-    state.visible = 20;
-    document.querySelectorAll('[data-quick-filter]').forEach((b) => {
-      const isAll = b.dataset.quickFilter === 'all';
-      b.classList.toggle('active', isAll);
-      b.setAttribute('aria-pressed', String(isAll));
+  if (productSelect) {
+    productSelect.addEventListener('change', () => {
+      state.product = productSelect.value;
+      render();
     });
-    render();
-  });
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener('input', render);
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', render);
+  }
+
+  const clearBtn = document.getElementById('clear-filters');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (searchEl) searchEl.value = '';
+      if (productSelect) productSelect.value = 'all';
+      if (sortSelect) sortSelect.value = 'newest';
+      state.product = 'all';
+      state.quickFilter = 'all';
+      document.querySelectorAll('[data-quick-filter]').forEach((b) => {
+        const isAll = b.dataset.quickFilter === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      render();
+    });
+  }
 
   updateSummaryStats();
   render();
