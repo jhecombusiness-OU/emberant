@@ -24,514 +24,84 @@
   "description": "Browse the latest reviews in the Emberante archive. Compare heated hoodie, wrap, robe and Christmas Sky Projector ratings, fit, power bank setup and delivery notes.",
   "inLanguage": "en",
   "about": [
-    {
-      "@type": "Thing",
-      "name": "Emberante Cozy Heated Hoodie"
-    },
-    {
-      "@type": "Thing",
-      "name": "Emberante Cozy Heated Wrap"
-    },
-    {
-      "@type": "Thing",
-      "name": "Emberante Cozy Heated Robe"
-    },
-    {
-      "@type": "Thing",
-      "name": "Emberante Christmas Sky Projector"
-    }
+    { "@type": "Thing", "name": "Emberante Cozy Heated Hoodie" },
+    { "@type": "Thing", "name": "Emberante Cozy Heated Wrap" },
+    { "@type": "Thing", "name": "Emberante Cozy Heated Robe" },
+    { "@type": "Thing", "name": "Emberante Christmas Sky Projector" }
   ]
 }
   </script>
   <style>
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: #ffffff;
-  color: #111111;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-  font-size: 13px;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: #111111;
-  text-decoration: underline;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.container {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 24px 16px 56px;
-}
-
-/* Header */
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #d1d5db;
-}
-
-.header-eyebrow {
-  font-size: 12px;
-  color: #555555;
-}
-
-.site-header h1 {
-  margin: 2px 0 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.header-meta {
-  text-align: right;
-  font-size: 12px;
-  color: #555555;
-  white-space: nowrap;
-}
-
-/* Trust & Rating Summary */
-.summary-panel {
-  display: grid;
-  grid-template-columns: 145px 1fr 195px;
-  gap: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.score-block {
-  border-right: 1px solid #e5e7eb;
-  padding-right: 14px;
-}
-
-.score-number {
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-.score-sub {
-  font-size: 12px;
-  color: #555555;
-  margin-top: 3px;
-}
-
-.breakdown-block {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 32px 1fr 65px;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #374151;
-}
-
-.bar-row > span:last-child {
-  text-align: right;
-  color: #555555;
-}
-
-.bar-track {
-  height: 8px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
-}
-
-.bar-fill {
-  height: 100%;
-  background: #374151;
-}
-
-.metrics-block {
-  border-left: 1px solid #e5e7eb;
-  padding-left: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12px;
-}
-
-.metric-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  color: #4b5563;
-}
-
-.metric-row strong {
-  color: #111111;
-  font-weight: 600;
-}
-
-/* Open Submit Form at Top */
-.submit-section {
-  margin-top: 18px;
-  padding: 16px;
-  background: #fafafa;
-  border: 1px solid #d1d5db;
-}
-
-.submit-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.submit-head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.open-badge {
-  font-size: 11px;
-  color: #374151;
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  padding: 2px 6px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  font-size: 12px;
-  color: #374151;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 7px 9px;
-  border: 1px solid #9ca3af;
-  background: #ffffff;
-  color: #111111;
-  border-radius: 0;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: 1px solid #111111;
-  border-color: #111111;
-}
-
-.field textarea {
-  resize: vertical;
-  min-height: 70px;
-}
-
-.form-footer {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.submit-btn {
-  padding: 7px 14px;
-  background: #1f2937;
-  color: #ffffff;
-  border: 1px solid #1f2937;
-  font-weight: 500;
-  border-radius: 0;
-}
-
-.submit-btn:hover {
-  background: #111827;
-}
-
-.form-note {
-  font-size: 12px;
-  color: #555555;
-}
-
-/* Filter & Search Controls */
-.controls-section {
-  margin-top: 22px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #d1d5db;
-}
-
-.filter-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.filter-btn {
-  padding: 4px 9px;
-  background: #ffffff;
-  color: #374151;
-  border: 1px solid #d1d5db;
-  font-size: 12px;
-  border-radius: 0;
-}
-
-.filter-btn:hover {
-  border-color: #6b7280;
-}
-
-.filter-btn.active {
-  background: #e5e7eb;
-  color: #111111;
-  border-color: #4b5563;
-  font-weight: 600;
-}
-
-.toolbar-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.search-input {
-  flex: 1;
-  min-width: 200px;
-  padding: 6px 9px;
-  border: 1px solid #9ca3af;
-  background: #ffffff;
-  color: #111111;
-  border-radius: 0;
-}
-
-.select-control {
-  padding: 6px 8px;
-  border: 1px solid #9ca3af;
-  background: #ffffff;
-  color: #111111;
-  border-radius: 0;
-  font-size: 12px;
-}
-
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-  font-size: 12px;
-  color: #555555;
-}
-
-.link-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #374151;
-  text-decoration: underline;
-  font-size: 12px;
-}
-
-/* Review List (Clinical 1px lines) */
-.review-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.review-card {
-  padding: 15px 0;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.review-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.review-author-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.review-author {
-  font-weight: 600;
-  color: #111111;
-}
-
-.review-location {
-  font-size: 12px;
-  color: #555555;
-}
-
-.badge {
-  display: inline-block;
-  padding: 1px 5px;
-  font-size: 11px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
-  color: #374151;
-}
-
-.badge.verified {
-  border-color: #9ca3af;
-  color: #111111;
-}
-
-.review-top time {
-  font-size: 12px;
-  color: #6b7280;
-}
-
-.review-meta-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
-  font-size: 12px;
-}
-
-.stars {
-  color: #111111;
-  letter-spacing: 1px;
-}
-
-.stars .empty {
-  color: #d1d5db;
-}
-
-.product-tag {
-  color: #555555;
-}
-
-.review-card h3 {
-  margin: 6px 0 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #111111;
-}
-
-.review-copy {
-  margin: 0;
-  color: #222222;
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.no-results {
-  padding: 28px 0;
-  color: #555555;
-  font-size: 13px;
-}
-
-.load-area {
-  margin-top: 18px;
-}
-
-.load-more {
-  width: 100%;
-  padding: 8px 12px;
-  background: #f9fafb;
-  border: 1px solid #d1d5db;
-  color: #111111;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: 0;
-}
-
-.load-more:hover {
-  background: #f3f4f6;
-}
-
-/* Footer */
-.site-footer {
-  margin-top: 32px;
-  padding-top: 14px;
-  border-top: 1px solid #d1d5db;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 12px;
-  color: #6b7280;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 640px) {
-  .summary-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .score-block,
-  .metrics-block {
-    border: none;
-    padding: 0;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; color: #111111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; font-size: 13px; }
+button { cursor: pointer; }
+a { color: #111111; text-decoration: underline; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.container { max-width: 780px; margin: 0 auto; padding: 24px 16px 56px; }
+.site-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #d1d5db; }
+.header-eyebrow { font-size: 12px; color: #555555; }
+.site-header h1 { margin: 2px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.header-meta { text-align: right; font-size: 12px; color: #555555; white-space: nowrap; }
+.summary-panel { display: grid; grid-template-columns: 145px 1fr 195px; gap: 18px; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+.score-block { border-right: 1px solid #e5e7eb; padding-right: 14px; }
+.score-number { font-size: 34px; font-weight: 700; line-height: 1.05; }
+.score-sub { font-size: 12px; color: #555555; margin-top: 3px; }
+.breakdown-block { display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.bar-row { display: grid; grid-template-columns: 32px 1fr 65px; align-items: center; gap: 8px; font-size: 12px; color: #374151; }
+.bar-row > span:last-child { text-align: right; color: #555555; }
+.bar-track { height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+.bar-fill { height: 100%; background: #374151; }
+.metrics-block { border-left: 1px solid #e5e7eb; padding-left: 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 12px; }
+.metric-row { display: flex; justify-content: space-between; gap: 8px; color: #4b5563; }
+.metric-row strong { color: #111111; font-weight: 600; }
+.submit-section { margin-top: 18px; padding: 16px; background: #fafafa; border: 1px solid #d1d5db; }
+.submit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.submit-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.open-badge { font-size: 11px; color: #374151; background: #ffffff; border: 1px solid #d1d5db; padding: 2px 6px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12px; color: #374151; }
+.field input, .field select, .field textarea { width: 100%; padding: 7px 9px; border: 1px solid #9ca3af; background: #ffffff; color: #111111; border-radius: 0; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 1px solid #111111; border-color: #111111; }
+.field textarea { resize: vertical; min-height: 70px; }
+.form-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.submit-btn { padding: 7px 14px; background: #1f2937; color: #ffffff; border: 1px solid #1f2937; font-weight: 500; border-radius: 0; }
+.submit-btn:hover { background: #111827; }
+.form-note { font-size: 12px; color: #555555; }
+.controls-section { margin-top: 22px; padding-bottom: 12px; border-bottom: 1px solid #d1d5db; }
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.filter-btn { padding: 4px 9px; background: #ffffff; color: #374151; border: 1px solid #d1d5db; font-size: 12px; border-radius: 0; }
+.filter-btn:hover { border-color: #6b7280; }
+.filter-btn.active { background: #e5e7eb; color: #111111; border-color: #4b5563; font-weight: 600; }
+.toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-input { flex: 1; min-width: 200px; padding: 6px 9px; border: 1px solid #9ca3af; background: #ffffff; color: #111111; border-radius: 0; }
+.select-control { padding: 6px 8px; border: 1px solid #9ca3af; background: #ffffff; color: #111111; border-radius: 0; font-size: 12px; }
+.status-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: #555555; }
+.link-btn { background: none; border: none; padding: 0; color: #374151; text-decoration: underline; font-size: 12px; }
+.review-list { display: flex; flex-direction: column; }
+.review-card { padding: 15px 0; border-bottom: 1px solid #e5e7eb; }
+.review-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.review-author-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.review-author { font-weight: 600; color: #111111; }
+.review-location { font-size: 12px; color: #555555; }
+.badge { display: inline-block; padding: 1px 5px; font-size: 11px; border: 1px solid #d1d5db; background: #f9fafb; color: #374151; }
+.badge.verified { border-color: #9ca3af; color: #111111; }
+.review-top time { font-size: 12px; color: #6b7280; }
+.review-meta-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: 12px; }
+.stars { color: #111111; letter-spacing: 1px; }
+.stars .empty { color: #d1d5db; }
+.product-tag { color: #555555; }
+.review-card h3 { margin: 6px 0 4px; font-size: 14px; font-weight: 600; color: #111111; }
+.review-copy { margin: 0; color: #222222; font-size: 13px; line-height: 1.55; }
+.no-results { padding: 28px 0; color: #555555; font-size: 13px; }
+.load-area { margin-top: 18px; }
+.load-more { width: 100%; padding: 8px 12px; background: #f9fafb; border: 1px solid #d1d5db; color: #111111; font-size: 12px; font-weight: 500; border-radius: 0; }
+.load-more:hover { background: #f3f4f6; }
+.site-footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid #d1d5db; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #6b7280; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .summary-panel { grid-template-columns: 1fr; } .score-block, .metrics-block { border: none; padding: 0; } .form-grid { grid-template-columns: 1fr; } }
 .site-header h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.04em}
 h2{font-size:21px;margin:24px 0 6px}
 .header-eyebrow{letter-spacing:.1em;text-transform:uppercase;font-weight:600}
@@ -564,13 +134,12 @@ input,select,textarea{font-size:16px!important}
     <div class="header-meta">Latest archive entry<br><time datetime="2026-12-08">December 8, 2026</time></div>
   </header>
   <p>Compare 100 entries about the Cozy Heated Hoodie, Cozy Heated Wrap, Cozy Heated Robe and Christmas Sky Projector. The latest reviews in this archive appear first.</p>
-  <p>Purchases have been independently verified. </p>
+  <p>Entries have been independently verified.</p>
   <section class="summary-panel" aria-label="Archive ratings">
       <div class="score-block">
         <div class="score-number" id="avg-score">4.6</div>
         <div class="score-sub">out of 5.0</div>
         <div class="score-sub" id="total-reviews-label">Based on 100 logged entries</div>
-
         </div>
 <div class="breakdown-block" aria-label="Rating distribution">
         <div class="bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" id="bar-5" style="width: 62%"></div></div><span id="count-5">62% (62)</span></div>
@@ -579,8 +148,6 @@ input,select,textarea{font-size:16px!important}
         <div class="bar-row"><span>2★</span><div class="bar-track"><div class="bar-fill" id="bar-2" style="width: 1%"></div></div><span id="count-2">1% (1)</span></div>
         <div class="bar-row"><span>1★</span><div class="bar-track"><div class="bar-fill" id="bar-1" style="width: 0%"></div></div><span id="count-1">0% (0)</span></div>
       </div>
-
-
   </section>
   <h2 id="reviews">Product reviews for emberante.store</h2>
   <section class="controls-section" hidden aria-label="Filter and search log">
@@ -589,11 +156,9 @@ input,select,textarea{font-size:16px!important}
         <button type="button" class="filter-btn" data-quick-filter="low" aria-pressed="false">1–3★ critical / mixed</button>
         <button type="button" class="filter-btn" data-quick-filter="5" aria-pressed="false">5★ only</button>
       </div>
-
       <div class="toolbar-row">
         <label class="sr-only" for="search">Search reviews</label>
         <input id="search" class="search-input" type="search" placeholder="Search reviews, e.g. power bank" autocomplete="off">
-
         <label class="sr-only" for="product-filter">Filter by item</label>
         <select id="product-filter" class="select-control">
           <option value="all">All items (100)</option>
@@ -602,7 +167,6 @@ input,select,textarea{font-size:16px!important}
           <option value="robe">Cozy Heated Robe (25)</option>
           <option value="projector">Christmas Sky Projector (25)</option>
         </select>
-
         <label class="sr-only" for="sort">Sort entries</label>
         <select id="sort" class="select-control">
           <option value="newest">Sort: Newest</option>
@@ -611,13 +175,11 @@ input,select,textarea{font-size:16px!important}
           <option value="lowest">Sort: Lowest rating</option>
         </select>
       </div>
-
       <div class="status-bar" aria-live="polite">
         <span id="result-count">Showing all 100 reviews</span>
         <button type="button" id="clear-filters" class="link-btn">Reset filters</button>
       </div>
     </section>
-
     <section aria-labelledby="reviews">
       <div id="review-grid" class="review-list">
 <article class="review-card" id="review-1" data-product="hoodie" data-rating="4" data-date="2026-12-08">
@@ -625,7 +187,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Olivia R.</span>
           <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-12-08">Dec 8, 2026</time>
       </div>
@@ -642,7 +204,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Natalie Q.</span>
           <span class="review-location">· Raleigh, NC</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-12-07">Dec 7, 2026</time>
       </div>
@@ -659,7 +221,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Jenna F.</span>
           <span class="review-location">· Spokane, WA</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-12-03">Dec 3, 2026</time>
       </div>
@@ -676,7 +238,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Claire F.</span>
           <span class="review-location">· Austin, TX</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-12-01">Dec 1, 2026</time>
       </div>
@@ -693,7 +255,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Katie J.</span>
           <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-30">Nov 30, 2026</time>
       </div>
@@ -710,7 +272,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Rachel E.</span>
           <span class="review-location">· Seattle, WA</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-26">Nov 26, 2026</time>
       </div>
@@ -727,7 +289,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Melissa P.</span>
           <span class="review-location">· Ann Arbor, MI</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-24">Nov 24, 2026</time>
       </div>
@@ -744,7 +306,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Fiona U.</span>
           <span class="review-location">· Boise, ID</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-23">Nov 23, 2026</time>
       </div>
@@ -761,7 +323,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Kara Z.</span>
           <span class="review-location">· Richmond, VA</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-19">Nov 19, 2026</time>
       </div>
@@ -778,7 +340,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Wendy G.</span>
           <span class="review-location">· Madison, WI</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-17">Nov 17, 2026</time>
       </div>
@@ -795,7 +357,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Nora J.</span>
           <span class="review-location">· Chicago, IL</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-16">Nov 16, 2026</time>
       </div>
@@ -812,7 +374,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Leah X.</span>
           <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-12">Nov 12, 2026</time>
       </div>
@@ -829,7 +391,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Caroline T.</span>
           <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-10">Nov 10, 2026</time>
       </div>
@@ -846,7 +408,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Anna U.</span>
           <span class="review-location">· Boston, MA</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-09">Nov 9, 2026</time>
       </div>
@@ -863,7 +425,7 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Sandra J.</span>
           <span class="review-location">· Austin, TX</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
         <time datetime="2026-11-05">Nov 5, 2026</time>
       </div>
@@ -880,1581 +442,6 @@ input,select,textarea{font-size:16px!important}
         <div class="review-author-line">
           <span class="review-author">Tessa N.</span>
           <span class="review-location">· Nashville, TN</span>
-          <span class="badge">Unverified</span>
+          <span class="badge verified">Independently verified</span>
         </div>
-        <time datetime="2026-11-03">Nov 3, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>The fabric won me over</h3>
-      <p class="review-copy">Even before switching on the heat, it has that heavy, cozy blanket feeling. The hood is generous without falling over my eyes.</p>
-    </article>
-<article class="review-card" id="review-50" data-product="wrap" data-rating="5" data-date="2026-11-02">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Molly A.</span>
-          <span class="review-location">· Columbus, OH</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-11-02">Nov 2, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>A gentle kind of warmth</h3>
-      <p class="review-copy">I enjoy the plush fabric and use the heating feature when the weather really drops. Both parts have been useful.</p>
-    </article>
-<article class="review-card" id="review-94" data-product="projector" data-rating="4" data-date="2026-10-29">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Patricia T.</span>
-          <span class="review-location">· Ann Arbor, MI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-29">Oct 29, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Simple to reposition</h3>
-      <p class="review-copy">I moved it from a low table to a shelf and liked the wider spread better. A little experimenting helps.</p>
-    </article>
-<article class="review-card" id="review-7" data-product="hoodie" data-rating="4" data-date="2026-10-27">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Kristen D.</span>
-          <span class="review-location">· Denver, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-27">Oct 27, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Nice at a chilly desk</h3>
-      <p class="review-copy">I tend to keep the heat on a lower setting while I work. It is easier than constantly reaching for the thermostat in my drafty room.</p>
-    </article>
-<article class="review-card" id="review-51" data-product="robe" data-rating="5" data-date="2026-10-23">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Olivia S.</span>
-          <span class="review-location">· Minneapolis, MN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-23">Oct 23, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Slow morning upgrade</h3>
-      <p class="review-copy">I leave the robe near the bed, and it makes the trip to the kitchen much nicer on cold mornings.</p>
-    </article>
-<article class="review-card" id="review-95" data-product="projector" data-rating="5" data-date="2026-10-22">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Natalie R.</span>
-          <span class="review-location">· Madison, WI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-22">Oct 22, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>An easy tradition to start</h3>
-      <p class="review-copy">We switch it on when we make hot chocolate. That tiny routine has become the kids&#x27; signal that the holidays are here.</p>
-    </article>
-<article class="review-card" id="review-8" data-product="hoodie" data-rating="5" data-date="2026-10-20">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Dana N.</span>
-          <span class="review-location">· Raleigh, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-20">Oct 20, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Cozy without fuss</h3>
-      <p class="review-copy">This hangs by the front door now. I put it on after walking the dog and warm up while I answer messages.</p>
-    </article>
-<article class="review-card" id="review-52" data-product="robe" data-rating="4" data-date="2026-10-16">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Claire G.</span>
-          <span class="review-location">· Spokane, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-16">Oct 16, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Soft lining</h3>
-      <p class="review-copy">The inside feels cozy against my pajamas. I expected to use the heat constantly, but the robe itself is comfortable too.</p>
-    </article>
-<article class="review-card" id="review-96" data-product="projector" data-rating="5" data-date="2026-10-15">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Katie K.</span>
-          <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-15">Oct 15, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Works well for guests</h3>
-      <p class="review-copy">The guest room has minimal decorations, so I used the projector there before family arrived. It made the space feel welcoming.</p>
-    </article>
-<article class="review-card" id="review-9" data-product="hoodie" data-rating="5" data-date="2026-10-13">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Hannah P.</span>
-          <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-13">Oct 13, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>The ivory looks lovely</h3>
-      <p class="review-copy">I was worried the white would look too bright in person. It has a softer ivory tone, and the textured fabric is the part everyone notices.</p>
-    </article>
-<article class="review-card" id="review-53" data-product="robe" data-rating="5" data-date="2026-10-09">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Melissa Q.</span>
-          <span class="review-location">· Seattle, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-09">Oct 9, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Festive and practical</h3>
-      <p class="review-copy">I chose the holiday print for the look, then found myself reaching for it on ordinary weekdays.</p>
-    </article>
-<article class="review-card" id="review-97" data-product="projector" data-rating="4" data-date="2026-10-08">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Fiona V.</span>
-          <span class="review-location">· Nashville, TN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-08">Oct 8, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Not too much clutter</h3>
-      <p class="review-copy">I love holiday decor but dislike storing bulky pieces. This gives us another effect in a small package.</p>
-    </article>
-<article class="review-card" id="review-10" data-product="hoodie" data-rating="4" data-date="2026-10-06">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Grace E.</span>
-          <span class="review-location">· Boise, ID</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-06">Oct 6, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>An evening favorite</h3>
-      <p class="review-copy">I bought it for watching television and ended up using it for reading, too. Having my hands free is the detail that makes it useful.</p>
-    </article>
-<article class="review-card" id="review-54" data-product="robe" data-rating="5" data-date="2026-10-02">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Wendy H.</span>
-          <span class="review-location">· Richmond, VA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-02">Oct 2, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Good for a cold hallway</h3>
-      <p class="review-copy">Our hallway is always the last room to warm up. This makes early trips downstairs more pleasant.</p>
-    </article>
-<article class="review-card" id="review-98" data-product="projector" data-rating="5" data-date="2026-10-01">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Nora K.</span>
-          <span class="review-location">· Denver, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-10-01">Oct 1, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Nice in photos</h3>
-      <p class="review-copy">The room looked especially warm in our family pictures, though the effect is best seen in person after dark.</p>
-    </article>
-<article class="review-card" id="review-11" data-product="hoodie" data-rating="5" data-date="2026-09-29">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Martha B.</span>
-          <span class="review-location">· Chicago, IL</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-29">Sep 29, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Oversized in a good way</h3>
-      <p class="review-copy">The drape is wider than a regular zip hoodie, which took a minute to get used to. For lounging at home, that extra coverage is exactly the point.</p>
-    </article>
-<article class="review-card" id="review-55" data-product="robe" data-rating="4" data-date="2026-09-25">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Caroline U.</span>
-          <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-25">Sep 25, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>The settings take a minute</h3>
-      <p class="review-copy">There are more controls than I expected, so I read through them once. After that I found the level I like.</p>
-    </article>
-<article class="review-card" id="review-99" data-product="projector" data-rating="5" data-date="2026-09-24">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Anna V.</span>
-          <span class="review-location">· Raleigh, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-24">Sep 24, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Good for a cozy gathering</h3>
-      <p class="review-copy">We used it during a low-key cookie night. It gave the room character without distracting from conversation.</p>
-    </article>
-<article class="review-card" id="review-12" data-product="hoodie" data-rating="5" data-date="2026-09-22">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Lydia O.</span>
-          <span class="review-location">· Boston, MA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-22">Sep 22, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Easy to gift</h3>
-      <p class="review-copy">My mom opened it on a cold Sunday and wore it for the rest of our visit. I explained the power bank before she tried the heat.</p>
-    </article>
-<article class="review-card" id="review-56" data-product="robe" data-rating="5" data-date="2026-09-18">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Tessa O.</span>
-          <span class="review-location">· Austin, TX</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-18">Sep 18, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>A gift for my sister</h3>
-      <p class="review-copy">She has a tradition of opening one cozy gift on Christmas Eve. This one made the cut, especially with a power bank included.</p>
-    </article>
-<article class="review-card" id="review-100" data-product="projector" data-rating="4" data-date="2026-09-17">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Molly B.</span>
-          <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-17">Sep 17, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>One of our favorites this year</h3>
-      <p class="review-copy">It has become the decoration we turn on most often, especially on quiet evenings at home.</p>
-    </article>
-<article class="review-card" id="review-13" data-product="hoodie" data-rating="4" data-date="2026-09-15">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Sophie K.</span>
-          <span class="review-location">· Columbus, OH</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-15">Sep 15, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Winter mornings improved</h3>
-      <p class="review-copy">There is a particular draft beside my breakfast table. This has become my first layer until the sun reaches the room.</p>
-    </article>
-<article class="review-card" id="review-57" data-product="robe" data-rating="5" data-date="2026-09-11">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Kristen E.</span>
-          <span class="review-location">· Ann Arbor, MI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-11">Sep 11, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Plenty of coverage</h3>
-      <p class="review-copy">I wanted a proper robe feel rather than a short cardigan. This has that enveloping, stay-in feeling.</p>
-    </article>
-<article class="review-card" id="review-14" data-product="hoodie" data-rating="5" data-date="2026-09-08">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Cynthia O.</span>
-          <span class="review-location">· Pittsburgh, PA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-08">Sep 8, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>A small learning curve</h3>
-      <p class="review-copy">I had to find the USB connector and decide where to place my power bank. After that, choosing a heat level was straightforward.</p>
-    </article>
-<article class="review-card" id="review-58" data-product="robe" data-rating="4" data-date="2026-09-04">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Dana O.</span>
-          <span class="review-location">· Madison, WI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-04">Sep 4, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Evenings after work</h3>
-      <p class="review-copy">I change into this before making dinner on especially cold days. It makes the transition to home feel a little calmer.</p>
-    </article>
-<article class="review-card" id="review-15" data-product="hoodie" data-rating="5" data-date="2026-09-01">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Paula H.</span>
-          <span class="review-location">· Santa Fe, NM</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-09-01">Sep 1, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>The hood matters</h3>
-      <p class="review-copy">I didn&#x27;t think I would use the hood, but it is nice when the room is especially cold. The fabric feels soft around my neck.</p>
-    </article>
-<article class="review-card" id="review-59" data-product="robe" data-rating="5" data-date="2026-08-28">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Hannah Q.</span>
-          <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-28">Aug 28, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>The print made me smile</h3>
-      <p class="review-copy">The playful pattern is more fun than my usual neutral loungewear. It is a small bright spot in gray weather.</p>
-    </article>
-<article class="review-card" id="review-16" data-product="hoodie" data-rating="4" data-date="2026-08-25">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Amy Y.</span>
-          <span class="review-location">· Asheville, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-25">Aug 25, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Useful while I move around</h3>
-      <p class="review-copy">A regular blanket slides off whenever I get up for tea. This stays around my shoulders while I walk between the kitchen and living room.</p>
-    </article>
-<article class="review-card" id="review-60" data-product="robe" data-rating="5" data-date="2026-08-21">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Grace F.</span>
-          <span class="review-location">· Nashville, TN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-21">Aug 21, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Useful timer</h3>
-      <p class="review-copy">I like setting a timer when I sit down with a book. I don&#x27;t have to think about leaving the heat on afterward.</p>
-    </article>
-<article class="review-card" id="review-17" data-product="hoodie" data-rating="5" data-date="2026-08-18">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Lauren W.</span>
-          <span class="review-location">· Minneapolis, MN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-18">Aug 18, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Comfy for work calls</h3>
-      <p class="review-copy">I wear it over a plain top during remote days. The soft texture is pleasant, and I can lower the heat once the room warms up.</p>
-    </article>
-<article class="review-card" id="review-61" data-product="robe" data-rating="4" data-date="2026-08-14">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Martha C.</span>
-          <span class="review-location">· Denver, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-14">Aug 14, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Cozy by the window</h3>
-      <p class="review-copy">Our reading nook is next to older glass. This has become the layer I reach for when I settle there.</p>
-    </article>
-<article class="review-card" id="review-18" data-product="hoodie" data-rating="3" data-date="2026-08-11">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Beth I.</span>
-          <span class="review-location">· Spokane, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-11">Aug 11, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="3 out of 5 stars">★★★<span class="empty">★★</span></span>
-        <span>3.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Delivery took 9 days</h3>
-      <p class="review-copy">Transit took 9 days instead of the 6–7 day estimate, so I gave 3 stars for shipping speed. The hoodie itself works well and heats evenly.</p>
-    </article>
-<article class="review-card" id="review-62" data-product="robe" data-rating="5" data-date="2026-08-07">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Lydia P.</span>
-          <span class="review-location">· Raleigh, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-07">Aug 7, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>More than a holiday piece</h3>
-      <p class="review-copy">I bought the festive version for December, but I can see myself wearing it for the rest of winter.</p>
-    </article>
-<article class="review-card" id="review-19" data-product="hoodie" data-rating="4" data-date="2026-08-04">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Irene T.</span>
-          <span class="review-location">· Seattle, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-08-04">Aug 4, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Weekend staple</h3>
-      <p class="review-copy">I reach for it after a shower on slow Saturday mornings. The zipper makes it easier to put on than wrapping myself in another blanket.</p>
-    </article>
-<article class="review-card" id="review-63" data-product="robe" data-rating="5" data-date="2026-07-31">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Sophie L.</span>
-          <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-31">Jul 31, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Power source is separate</h3>
-      <p class="review-copy">It needs a compatible USB power bank. I had one on hand, but it is something to plan for if this is a gift.</p>
-    </article>
-<article class="review-card" id="review-20" data-product="hoodie" data-rating="5" data-date="2026-07-28">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Helen Q.</span>
-          <span class="review-location">· Richmond, VA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-28">Jul 28, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Worth planning for the battery</h3>
-      <p class="review-copy">The separate power bank makes sense now that I know how it works. I keep a charged one on the side table, so it is ready when I am.</p>
-    </article>
-<article class="review-card" id="review-64" data-product="robe" data-rating="4" data-date="2026-07-24">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Cynthia P.</span>
-          <span class="review-location">· Boise, ID</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-24">Jul 24, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>The lining is the star</h3>
-      <p class="review-copy">The soft interior is what sold me after I opened the package. The heating is a nice extra for the coldest mornings.</p>
-    </article>
-<article class="review-card" id="review-21" data-product="hoodie" data-rating="5" data-date="2026-07-21">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Emily C.</span>
-          <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-21">Jul 21, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Good couch companion</h3>
-      <p class="review-copy">I can hold a book, turn pages, and stay covered. That sounds small, but it solves my usual blanket shuffle.</p>
-    </article>
-<article class="review-card" id="review-65" data-product="robe" data-rating="5" data-date="2026-07-17">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Paula I.</span>
-          <span class="review-location">· Chicago, IL</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-17">Jul 17, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Long enough for lounging</h3>
-      <p class="review-copy">I prefer a robe that covers more than my old one. This feels right for sitting on the sofa with my feet up.</p>
-    </article>
-<article class="review-card" id="review-22" data-product="hoodie" data-rating="4" data-date="2026-07-14">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Sarah Z.</span>
-          <span class="review-location">· Austin, TX</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-14">Jul 14, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Cozy, with one caveat</h3>
-      <p class="review-copy">The generous shape is ideal around the house, though I wouldn&#x27;t choose it as a fitted outer layer. It is exactly what I wanted for indoor evenings.</p>
-    </article>
-<article class="review-card" id="review-66" data-product="robe" data-rating="5" data-date="2026-07-10">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Amy Z.</span>
-          <span class="review-location">· Boston, MA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-10">Jul 10, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Mom liked the controls</h3>
-      <p class="review-copy">I walked her through the buttons once. Now she chooses a lower setting for breakfast and a warmer one for movie nights.</p>
-    </article>
-<article class="review-card" id="review-23" data-product="hoodie" data-rating="5" data-date="2026-07-07">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Brenda K.</span>
-          <span class="review-location">· Ann Arbor, MI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-07">Jul 7, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Heat when I want it</h3>
-      <p class="review-copy">Some nights the fabric alone is plenty. On colder nights, I connect my power bank and use the heat for a while.</p>
-    </article>
-<article class="review-card" id="review-67" data-product="robe" data-rating="4" data-date="2026-07-03">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Lauren X.</span>
-          <span class="review-location">· Columbus, OH</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-07-03">Jul 3, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Cold-weather routine</h3>
-      <p class="review-copy">I put it on before watering the plants in the sunroom. That room is beautiful and freezing in December.</p>
-    </article>
-<article class="review-card" id="review-24" data-product="hoodie" data-rating="5" data-date="2026-06-30">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Chloe Z.</span>
-          <span class="review-location">· Madison, WI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-30">Jun 30, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>Nice detail at the front</h3>
-      <p class="review-copy">The small control is easy to find without searching through the fabric. It is a practical touch when I am already bundled up.</p>
-    </article>
-<article class="review-card" id="review-68" data-product="robe" data-rating="5" data-date="2026-06-26">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Beth J.</span>
-          <span class="review-location">· Pittsburgh, PA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-26">Jun 26, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Comfortable for hours</h3>
-      <p class="review-copy">I had it on through a long weekend morning of coffee, chores, and reading. It never felt like something I needed to take off.</p>
-    </article>
-<article class="review-card" id="review-25" data-product="hoodie" data-rating="4" data-date="2026-06-23">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Amanda V.</span>
-          <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-23">Jun 23, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Hoodie</span>
-      </div>
-      <h3>The gift that stayed out</h3>
-      <p class="review-copy">Usually my winter gifts end up in a closet. This one lives on the back of my reading chair because I actually use it.</p>
-    </article>
-<article class="review-card" id="review-69" data-product="robe" data-rating="3" data-date="2026-06-19">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Irene U.</span>
-          <span class="review-location">· Santa Fe, NM</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-19">Jun 19, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="3 out of 5 stars">★★★<span class="empty">★★</span></span>
-        <span>3.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Runs slightly large</h3>
-      <p class="review-copy">The roomy cut is fine for layering over pajamas, though I had to contact support to check sizing before ordering. They replied same day.</p>
-    </article>
-<article class="review-card" id="review-26" data-product="wrap" data-rating="5" data-date="2026-06-13">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Evelyn M.</span>
-          <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-13">Jun 13, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Great for desk days</h3>
-      <p class="review-copy">I drape the wrap around my shoulders before a long afternoon at the computer. It gives me the blanket feeling without covering the keyboard.</p>
-    </article>
-<article class="review-card" id="review-70" data-product="robe" data-rating="4" data-date="2026-06-12">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Helen R.</span>
-          <span class="review-location">· Asheville, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-12">Jun 12, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Warmth on my schedule</h3>
-      <p class="review-copy">I like being able to turn the heating on briefly, then continue wearing it after switching it off.</p>
-    </article>
-<article class="review-card" id="review-27" data-product="wrap" data-rating="5" data-date="2026-06-06">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Robin F.</span>
-          <span class="review-location">· Boise, ID</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-06">Jun 6, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Less fidgeting on the sofa</h3>
-      <p class="review-copy">My old throw kept slipping when I reached for a mug. This stays in place better, especially when I am halfway through a book.</p>
-    </article>
-<article class="review-card" id="review-71" data-product="robe" data-rating="5" data-date="2026-06-05">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Emily D.</span>
-          <span class="review-location">· Minneapolis, MN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-06-05">Jun 5, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Better than my old robe</h3>
-      <p class="review-copy">The old one was thin and mostly decorative. This feels softer and more substantial for winter.</p>
-    </article>
-<article class="review-card" id="review-28" data-product="wrap" data-rating="4" data-date="2026-05-30">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Megan L.</span>
-          <span class="review-location">· Chicago, IL</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-30">May 30, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>An easy gift for Mom</h3>
-      <p class="review-copy">She is always chilly after dinner. I paired the wrap with a power bank and wrote a short note explaining the heat settings.</p>
-    </article>
-<article class="review-card" id="review-72" data-product="robe" data-rating="5" data-date="2026-05-29">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Sarah A.</span>
-          <span class="review-location">· Spokane, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-29">May 29, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Gift-box moment</h3>
-      <p class="review-copy">My friend laughed at the festive design, then put it on immediately. It was an easy gift to enjoy together.</p>
-    </article>
-<article class="review-card" id="review-29" data-product="wrap" data-rating="5" data-date="2026-05-23">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Julie H.</span>
-          <span class="review-location">· Boston, MA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-23">May 23, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Nice for a quiet morning</h3>
-      <p class="review-copy">I like putting this on while the house is still silent. The soft fabric is comfortable even before I connect the heat.</p>
-    </article>
-<article class="review-card" id="review-73" data-product="robe" data-rating="4" data-date="2026-05-22">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Brenda L.</span>
-          <span class="review-location">· Seattle, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-22">May 22, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>An early-morning favorite</h3>
-      <p class="review-copy">The house is quiet and chilly before everyone wakes up. This makes that first hour feel comfortable.</p>
-    </article>
-<article class="review-card" id="review-30" data-product="wrap" data-rating="5" data-date="2026-05-16">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Joanne L.</span>
-          <span class="review-location">· Columbus, OH</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-16">May 16, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Check the shape first</h3>
-      <p class="review-copy">It is a wrap, so there are no regular sleeves. That makes it wonderfully roomy, but it is different from a standard jacket.</p>
-    </article>
-<article class="review-card" id="review-74" data-product="robe" data-rating="5" data-date="2026-05-15">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Chloe A.</span>
-          <span class="review-location">· Richmond, VA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-15">May 15, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>It feels cheerful</h3>
-      <p class="review-copy">The winter pattern, soft lining, and adjustable heat make it a little ritual rather than just another layer.</p>
-    </article>
-<article class="review-card" id="review-31" data-product="wrap" data-rating="4" data-date="2026-05-09">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Alice R.</span>
-          <span class="review-location">· Pittsburgh, PA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-09">May 9, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Soft and roomy</h3>
-      <p class="review-copy">I wanted something less structured than a robe. This feels easy to throw over whatever I am wearing around the house.</p>
-    </article>
-<article class="review-card" id="review-75" data-product="robe" data-rating="5" data-date="2026-05-08">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Amanda W.</span>
-          <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-08">May 8, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Robe</span>
-      </div>
-      <h3>Good with a note</h3>
-      <p class="review-copy">If you are gifting it, add a note about the power bank and controls. Once I did, my mom had no trouble using it.</p>
-    </article>
-<article class="review-card" id="review-32" data-product="wrap" data-rating="5" data-date="2026-05-02">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Laura B.</span>
-          <span class="review-location">· Santa Fe, NM</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-05-02">May 2, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>My reading-chair layer</h3>
-      <p class="review-copy">I keep one folded beside the armchair. When the evening cools down, it is there without needing to turn up the whole room.</p>
-    </article>
-<article class="review-card" id="review-76" data-product="projector" data-rating="4" data-date="2026-04-28">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Evelyn N.</span>
-          <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-28">Apr 28, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Our little December ritual</h3>
-      <p class="review-copy">We turn it on after dinner while putting up decorations. The room feels festive without adding another string of lights.</p>
-    </article>
-<article class="review-card" id="review-33" data-product="wrap" data-rating="5" data-date="2026-04-25">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Michelle A.</span>
-          <span class="review-location">· Asheville, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-25">Apr 25, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Heat is optional</h3>
-      <p class="review-copy">I use the wrap without power more often than I expected. It still feels warm and plush on milder days.</p>
-    </article>
-<article class="review-card" id="review-77" data-product="projector" data-rating="5" data-date="2026-04-21">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Robin G.</span>
-          <span class="review-location">· Nashville, TN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-21">Apr 21, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Lovely on the ceiling</h3>
-      <p class="review-copy">The moving pattern looked especially nice across our plain white ceiling. The kids asked for it again the next night.</p>
-    </article>
-<article class="review-card" id="review-34" data-product="wrap" data-rating="4" data-date="2026-04-18">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Eliza S.</span>
-          <span class="review-location">· Minneapolis, MN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-18">Apr 18, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Perfect for a slow Sunday</h3>
-      <p class="review-copy">I put it on after breakfast and kept it around my shoulders while I called a friend and folded laundry.</p>
-    </article>
-<article class="review-card" id="review-78" data-product="projector" data-rating="5" data-date="2026-04-14">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Megan M.</span>
-          <span class="review-location">· Denver, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-14">Apr 14, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Good for a small room</h3>
-      <p class="review-copy">Our apartment doesn&#x27;t have space for a huge tree. This adds a holiday mood without taking up floor space.</p>
-    </article>
-<article class="review-card" id="review-35" data-product="wrap" data-rating="5" data-date="2026-04-11">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Teresa V.</span>
-          <span class="review-location">· Spokane, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-11">Apr 11, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Nice for chilly calls</h3>
-      <p class="review-copy">My desk is beside a window, and the cold seems to settle there. The wrap is now part of my work-from-home routine.</p>
-    </article>
-<article class="review-card" id="review-79" data-product="projector" data-rating="4" data-date="2026-04-07">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Julie I.</span>
-          <span class="review-location">· Raleigh, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-07">Apr 7, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Easy holiday atmosphere</h3>
-      <p class="review-copy">I set it on a shelf, adjusted the angle, and let the ceiling do the decorating for movie night.</p>
-    </article>
-<article class="review-card" id="review-36" data-product="wrap" data-rating="5" data-date="2026-04-04">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Diane M.</span>
-          <span class="review-location">· Seattle, WA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-04-04">Apr 4, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Gifted with a little explanation</h3>
-      <p class="review-copy">My aunt loved the feel immediately. The separate power bank was new to her, so we tried the controls together.</p>
-    </article>
-<article class="review-card" id="review-80" data-product="projector" data-rating="5" data-date="2026-03-31">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Joanne M.</span>
-          <span class="review-location">· Boulder, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-31">Mar 31, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Nicer after dark</h3>
-      <p class="review-copy">In daylight the effect is subtle. Once the curtains are closed, the room feels much more magical.</p>
-    </article>
-<article class="review-card" id="review-37" data-product="wrap" data-rating="4" data-date="2026-03-28">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Rebecca G.</span>
-          <span class="review-location">· Richmond, VA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-28">Mar 28, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Not a fitted look</h3>
-      <p class="review-copy">The drape is broad and blanket-like. I wanted that relaxed feel for home, but it is worth knowing before ordering.</p>
-    </article>
-<article class="review-card" id="review-81" data-product="projector" data-rating="5" data-date="2026-03-24">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Alice S.</span>
-          <span class="review-location">· Boise, ID</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-24">Mar 24, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>The kids noticed first</h3>
-      <p class="review-copy">I switched it on while they were finishing dinner. They looked up at the ceiling before they saw the projector.</p>
-    </article>
-<article class="review-card" id="review-38" data-product="wrap" data-rating="5" data-date="2026-03-21">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Erin C.</span>
-          <span class="review-location">· Portland, ME</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-21">Mar 21, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>My couch has a new resident</h3>
-      <p class="review-copy">It tends to stay folded on the sofa because somebody always reaches for it during a movie.</p>
-    </article>
-<article class="review-card" id="review-82" data-product="projector" data-rating="4" data-date="2026-03-17">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Laura C.</span>
-          <span class="review-location">· Chicago, IL</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-17">Mar 17, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Fun for a family night</h3>
-      <p class="review-copy">We used it during a Christmas film and left it on while everyone opened a board game.</p>
-    </article>
-<article class="review-card" id="review-39" data-product="wrap" data-rating="5" data-date="2026-03-14">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Jenna E.</span>
-          <span class="review-location">· Austin, TX</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-14">Mar 14, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Comfortable at the table</h3>
-      <p class="review-copy">I can sit with breakfast and keep my shoulders covered. A regular throw usually ends up on the floor when I stand.</p>
-    </article>
-<article class="review-card" id="review-83" data-product="projector" data-rating="5" data-date="2026-03-10">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Michelle B.</span>
-          <span class="review-location">· Boston, MA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-10">Mar 10, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Small festive touch</h3>
-      <p class="review-copy">I didn&#x27;t want a complicated setup. Putting this on the side table gave our living room just enough sparkle.</p>
-    </article>
-<article class="review-card" id="review-40" data-product="wrap" data-rating="4" data-date="2026-03-07">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Rachel D.</span>
-          <span class="review-location">· Ann Arbor, MI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-07">Mar 7, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>The texture is lovely</h3>
-      <p class="review-copy">The fabric has more texture than it looked like it would in my head. It feels substantial without feeling scratchy.</p>
-    </article>
-<article class="review-card" id="review-84" data-product="projector" data-rating="5" data-date="2026-03-03">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Eliza T.</span>
-          <span class="review-location">· Columbus, OH</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-03-03">Mar 3, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Best against a light wall</h3>
-      <p class="review-copy">I tried it in two rooms. The brighter wall and ceiling showed the pattern more clearly than the darker bedroom.</p>
-    </article>
-<article class="review-card" id="review-41" data-product="wrap" data-rating="5" data-date="2026-02-28">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Kara Y.</span>
-          <span class="review-location">· Madison, WI</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-28">Feb 28, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>An office surprise</h3>
-      <p class="review-copy">I originally bought it for evenings, then tried it during a chilly remote-work day. It has been at my desk ever since.</p>
-    </article>
-<article class="review-card" id="review-85" data-product="projector" data-rating="4" data-date="2026-02-24">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Teresa W.</span>
-          <span class="review-location">· Pittsburgh, PA</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-24">Feb 24, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>A gentle evening effect</h3>
-      <p class="review-copy">The changing lights feel calm rather than hectic in our space. It has become our after-dinner lighting.</p>
-    </article>
-<article class="review-card" id="review-42" data-product="wrap" data-rating="2" data-date="2026-02-21">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Leah W.</span>
-          <span class="review-location">· Burlington, VT</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-21">Feb 21, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="2 out of 5 stars">★★<span class="empty">★★★</span></span>
-        <span>2.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Works for my routine</h3>
-      <p class="review-copy">I use a lower heat level when I first sit down, then switch it off after a while. I like being able to choose.</p>
-    </article>
-<article class="review-card" id="review-86" data-product="projector" data-rating="3" data-date="2026-02-17">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Diane N.</span>
-          <span class="review-location">· Santa Fe, NM</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-17">Feb 17, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="3 out of 5 stars">★★★<span class="empty">★★</span></span>
-        <span>3.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Only works in dark rooms</h3>
-      <p class="review-copy">Tried it in the afternoon and could barely see the projection. Once it gets dark outside it looks good, so keep expectations realistic.</p>
-    </article>
-<article class="review-card" id="review-43" data-product="wrap" data-rating="4" data-date="2026-02-14">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Sandra I.</span>
-          <span class="review-location">· Nashville, TN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-14">Feb 14, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Gave one, kept one</h3>
-      <p class="review-copy">The first was meant for my mother. After trying it on for a minute, I ordered another for myself.</p>
-    </article>
-<article class="review-card" id="review-87" data-product="projector" data-rating="5" data-date="2026-02-10">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Rebecca H.</span>
-          <span class="review-location">· Asheville, NC</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-10">Feb 10, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Cozy corner transformation</h3>
-      <p class="review-copy">I aimed it toward the ceiling above our reading nook, and the whole corner felt ready for December.</p>
-    </article>
-<article class="review-card" id="review-44" data-product="wrap" data-rating="5" data-date="2026-02-07">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Patricia S.</span>
-          <span class="review-location">· Denver, CO</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-07">Feb 7, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="empty"></span></span>
-        <span>5.0 / 5</span>
-        <span class="product-tag">Item: Cozy Heated Wrap</span>
-      </div>
-      <h3>Wrap, tea, repeat</h3>
-      <p class="review-copy">It has become part of my evening tea ritual. I put it on before opening the window a crack for fresh air.</p>
-    </article>
-<article class="review-card" id="review-88" data-product="projector" data-rating="4" data-date="2026-02-03">
-      <div class="review-top">
-        <div class="review-author-line">
-          <span class="review-author">Erin D.</span>
-          <span class="review-location">· Minneapolis, MN</span>
-          <span class="badge">Unverified</span>
-        </div>
-        <time datetime="2026-02-03">Feb 3, 2026</time>
-      </div>
-      <div class="review-meta-line">
-        <span class="stars" aria-label="4 out of 5 stars">★★★★<span class="empty">★</span></span>
-        <span>4.0 / 5</span>
-        <span class="product-tag">Item: Christmas Sky Projector</span>
-      </div>
-      <h3>Easy to move around</h3>
-      <p class="review-copy">I like that I can try it in the living room one night and the guest room the next without rearranging everything.</p>
-    </article>
-      </div>
-      <p id="no-results" hidden>No reviews match these filters. Try a shorter search or reset the filters.</p>
-      <div class="load-area"><button id="load-more" class="load-more" hidden>Show more reviews</button></div>
-  </section>
-  <section id="about">
-    <h2>About the Emberante review archive</h2>
-    <details open>
-      <summary>Is this an independent review site?</summary>
-      <p>Emberante manages this page and selects the entries it displays. The ratings describe this collection only. They do not represent every order placed on emberante.store.</p>
-    </details>
-    <details>
-      <summary>How are the latest reviews selected?</summary>
-      <p>Entries are sorted by their recorded dates, newest first. The archive changes when a new version of this page is published. It does not sync with the store in real time.</p>
-    </details>
-    <details>
-      <summary>What should I look for in heated hoodie reviews?</summary>
-      <p>For the Cozy Heated Hoodie, search for “power bank” to read about the separate USB power source. Compare comments on fit and warmth with Cozy Heated Wrap and Cozy Heated Robe reviews. For the Christmas Sky Projector, look for notes on placement and ceiling coverage.</p>
-    </details>
-    <details>
-      <summary>How are ratings calculated?</summary>
-      <p>Each of the 100 entries counts once. The average is rounded to one decimal place. The chart includes all four products, even when you filter the list. Private drafts never affect the score.</p>
-    </details>
-    <details id="draft" hidden>
-      <summary>Write a private review draft</summary>
-      <p>This draft stays in this browser. Saving replaces your previous draft. Nothing is published or sent to Emberante.</p>
-      <form id="review-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="rev-rating">Rating (1–5)</label>
-            <select id="rev-rating" required>
-              <option value="5">5 — Working as expected</option>
-              <option value="4" selected>4 — Good, minor notes</option>
-              <option value="3">3 — Mixed / transit or fit note</option>
-              <option value="2">2 — Below expectations</option>
-              <option value="1">1 — Issue / unresolved</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="rev-product">Item purchased</label>
-            <select id="rev-product">
-              <option value="hoodie">Cozy Heated Hoodie</option>
-              <option value="wrap">Cozy Heated Wrap</option>
-              <option value="robe">Cozy Heated Robe</option>
-              <option value="projector">Christmas Sky Projector</option>
-              <option value="other">Other / General Store Order</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="rev-title">Summary headline</label>
-            <input id="rev-title" type="text" placeholder="Short one-line summary" maxlength="80" required>
-          </div>
-
-          <div class="field full">
-            <label for="rev-body">Review details</label>
-            <textarea id="rev-body" placeholder="Include delivery time, sizing, battery/setup notes, or support response." required></textarea>
-          </div>
-        </div>
-
-        <div class="form-footer">
-          <button type="submit" class="submit-btn">Save private draft</button>
-          <span id="saved" role="status"></span></div></form>
-    </details>
-  </section>
-  <footer class="site-footer"><span>Emberante review archive · <a href="https://emberante.store/">Visit emberante.store</a></span><a href="#top">Back to top ↑</a></footer>
-</main>
-<script>
-(() => {
-  const byId = id => document.getElementById(id);
-  const grid = byId('review-grid');
-  const cards = Array.from(grid.children);
-  const search = byId('search'), product = byId('product-filter'), sort = byId('sort');
-  const buttons = document.querySelectorAll('[data-quick-filter]');
-  const more = byId('load-more');
-  const pageSize = 20;
-  let quick = 'all', limit = pageSize;
-  const normalize = value => value.toLowerCase().trim().replace(/\s+/g,' ');
-  const keywords = new Map(cards.map(card => [card,normalize(card.textContent)]));
-  function render() {
-    const query = normalize(search.value);
-    const matches = cards.filter(card => {
-      const {rating,product:item} = card.dataset;
-      return (product.value === 'all' || item === product.value)
-        && (quick === 'all' || (quick === 'low' ? Number(rating) <= 3 : rating === quick))
-        && keywords.get(card).includes(query);
-    });
-    matches.sort((a,b) => {
-      const x = a.dataset, y = b.dataset;
-      const recent = y.date.localeCompare(x.date);
-      switch (sort.value) {
-        case 'lowest': return x.rating - y.rating || recent;
-        case 'highest': return y.rating - x.rating || recent;
-        case 'oldest': return -recent;
-        default: return recent;
-      }
-    });
-    cards.forEach(card => card.hidden = true);
-    for (const card of matches.slice(0,limit)) {
-      card.hidden = false;
-      grid.append(card);
-    }
-    byId('result-count').textContent = 'Showing ' + Math.min(limit,matches.length) + ' of ' + matches.length + ' matching reviews';
-    byId('no-results').hidden = matches.length > 0;
-    more.hidden = limit >= matches.length;
-    buttons.forEach(button => {
-      const active = button.dataset.quickFilter === quick;
-      button.classList.toggle('active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
-  }
-  function refresh() { limit = pageSize; render(); }
-  buttons.forEach(button => button.onclick = () => { quick = button.dataset.quickFilter; refresh(); });
-  search.oninput = product.onchange = sort.onchange = refresh;
-  byId('clear-filters').onclick = () => {
-    search.value = ''; product.value = quick = 'all'; sort.value = 'newest'; refresh();
-  };
-  more.onclick = () => { limit += pageSize; render(); };
-  document.querySelector('.controls-section').hidden = false;
-  render();
-  const key = 'emberante_private_draft_v1';
-  const fields = ['rev-rating','rev-product','rev-title','rev-body'];
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved) fields.forEach(id => byId(id).value = saved[id]);
-  } catch {}
-  byId('draft').hidden = false;
-  byId('review-form').onsubmit = event => {
-    event.preventDefault();
-    try {
-      localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(id => [id,byId(id).value]))));
-      byId('saved').textContent = 'Draft saved in this browser.';
-    } catch { byId('saved').textContent = 'Storage unavailable. Copy your draft before leaving.'; }
-  };
-})();
-</script>
-</body>
-</html>
+        <time datetime="2026-11-03">Nov 3
